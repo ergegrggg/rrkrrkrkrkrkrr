@@ -1,19 +1,17 @@
-name: macOS Tahoe
+name: Test
 
+# Controls when the workflow will run
 on:
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
-  xcode:
-    runs-on: macos-26-intel
+  test:
+    # The type of runner that the job will run on
+    # See https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners/about-github-hosted-runners#standard-github-hosted-runners-for-public-repositories
+    runs-on: macos-26-large
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      - uses: actions/checkout@v7
-      - name: Verify macOS and Xcode
-        run: |
-          sw_vers
-          xcodebuild -version
-          xcodebuild -showsdks
-          swift --version
+
+      - name: Setup tmate session
+        uses: mxschmitt/action-tmate@v3
