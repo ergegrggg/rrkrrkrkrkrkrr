@@ -1,0 +1,19 @@
+name: macOS Tahoe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  xcode:
+    runs-on: macos-26-intel
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify macOS and Xcode
+        run: |
+          sw_vers
+          xcodebuild -version
+          xcodebuild -showsdks
+          swift --version
